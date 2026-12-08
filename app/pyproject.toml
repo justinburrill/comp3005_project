@@ -1,0 +1,8 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "health_club_system"
+version = "0.0.1"
+requires-python = ">= 3.12"
