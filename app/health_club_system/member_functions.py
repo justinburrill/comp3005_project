@@ -25,7 +25,7 @@ def view_dashboard():
     info = gather_values({"Member_ID": int})
     with db.engine.begin() as conn:
         row = conn.execute(
-            sa.text("SELECT * FROM v_member_dashboard WHERE member_id = :Member_ID")
+            sa.text("SELECT * FROM v_member_dashboard WHERE member_id = :Member_ID"),
             info,
         ).mappings().first()
 
@@ -33,10 +33,9 @@ def view_dashboard():
         print("Member not found.")
         return
 
-    print ("\n   Member Dashboard   ")
+    print("\n   Member Dashboard   ")
     for k, v in row.items():
         print(f"{k}: {v}")
-    pass
 
 
 def view_profile():
