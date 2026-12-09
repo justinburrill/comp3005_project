@@ -80,7 +80,7 @@ SELECT
 	
 	(SELECT h.weight_kg FROM health h WHERE h.member_id = m.member_id ORDER BY h.metric_id DESC LIMIT 1) AS latest_weight_kg,
 	(SELECT h.height_cm FROM health h WHERE h.member_id = m.member_id ORDER BY h.metric_id DESC LIMIT 1) AS latest_height_cm,
-	(SELECT h.body_fat_pct FROM health h WHERE h.member_id = m.member.id ORDER BY h.metric_id DESC LIMIT 1) AS latest_body_fat_pct,
+	(SELECT h.body_fat_pct FROM health h WHERE h.member_id = m.member_id ORDER BY h.metric_id DESC LIMIT 1) AS latest_body_fat_pct,
 	(SELECT fg.goal_type FROM fitness_goals fg WHERE fg.member_id = m.member_id AND fg.status = 'ACTIVE' ORDER BY fg.goal_id DESC LIMIT 1)  AS active_goal,
 	
 	COUNT (cr.registration_id) FILTER (WHERE cr.status IN ('REGISTERED', 'ATTENDED')) AS class_count

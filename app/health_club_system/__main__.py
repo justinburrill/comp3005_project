@@ -44,18 +44,27 @@ def handle_admin() -> None:
 
 
 def setup_tables() -> None:
-    sql_dir_path = Path(__file__).parent.parent / "sql"
+    sql_dir_path = Path(__file__).parent.parent.parent / "sql"
+    if not sql_dir_path.exists():
+        print(f"Path doesn't exist: {sql_dir_path}")
+        sys.exit(1)
     ddl_path = sql_dir_path / "DDL.sql"
     ddl_text = sa.text(ddl_path.read_text())
+    dml_path = sql_dir_path / "DML.sql"
+    dml_text = sa.text(dml_path.read_text())
     with db.engine.begin() as conn:
         conn.execute(ddl_text)
+        conn.execute(dml_text)
 
 
 def main() -> int:
     args = sys.argv[1:]
+
+    setup_tables()
     if len(args) == 0:
         print("Please run with argument: 'member', 'trainer', or 'admin'.")
         return 1
+
 
     match args[0]:
         case "member":
