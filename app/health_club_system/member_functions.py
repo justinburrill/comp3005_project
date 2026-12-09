@@ -91,7 +91,8 @@ def update_fitness_goal(member_id: int):
             .mappings()
             .all()
         )
-        print(current_goals)  # TODO: make prettier
+        for i, goal in enumerate(current_goals):
+            print(f"{i+1}) {goal["goal_type"]}: {goal["status"]}")
         choice = choice_menu([str(i) for i in range(1, len(current_goals) + 1)], "Choose a goal")
         chosen_goal_id: str = current_goals[int(choice) - 1]["goal_id"]
         new_status = choice_menu(["ACTIVE", "COMPLETED", "CANCELLED"], "Choose new status")
