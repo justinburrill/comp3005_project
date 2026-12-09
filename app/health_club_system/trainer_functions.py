@@ -4,8 +4,18 @@ from health_club_system.menus import gather_values
 import health_club_system.db as db
 
 def view_schedule():
-    # TODO:
-    pass
+    query = gather_values({"Trainer_ID": int})
+    with db.engine.begin() as conn:
+        rows = conn.execute(
+            sa.text("""SELECT availability_id, start_time, end_time FROM trainer_availability WHERE trainer_id = :Trainer_ID ORDER BY start_time"""),
+            {"Trainer_ID": query["Trainer_ID"]},
+        ).mappings().all()
+
+    if not rows:
+        print("No schedule/availability entries found for that trainer.")
+        return
+    for r in rows:
+        print(f"[{r['availability_id']}] {r['start_time']} -> {r['end_time']}")
 
 
 def set_availability():
