@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS class_registrations (
 );
 
 
-CREATE INDEX idx_members_name_lower
+CREATE INDEX IF NOT EXISTS idx_members_name_lower
 ON members (LOWER(full_name));
 
 
@@ -100,7 +100,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER trg_prevent_availability_overlap
+CREATE OR REPLACE TRIGGER trg_prevent_availability_overlap
 BEFORE INSERT OR UPDATE ON trainer_availability
 FOR EACH ROW 
 EXECUTE FUNCTION trg_fn_prevent_availability_overlap();
