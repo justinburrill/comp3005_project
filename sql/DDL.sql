@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS health (
 	member_id	INT NOT NULL REFERENCES members(member_id) ON DELETE CASCADE,
 	weight_kg	NUMERIC(6,2),
 	height_cm	NUMERIC(6,2),
-	body_fat_pct NUMERIC(5,2) CHECK (body_fat_pct IS NULL OR (body_fat_pct >= 0 AND body_fat_pct <=100))
+	body_fat_pct	NUMERIC(5,2) CHECK (body_fat_pct IS NULL OR (body_fat_pct >= 0 AND body_fat_pct <=100))
 );
 
 CREATE TABLE IF NOT EXISTS fitness_goals (
@@ -25,8 +25,7 @@ CREATE TABLE IF NOT EXISTS trainers (
 	trainer_id	SERIAL PRIMARY KEY,
 	full_name	VARCHAR(160) NOT NULL,
 	email		VARCHAR(160) NOT NULL UNIQUE,
-	specialization VARCHAR(100) NOT NULL
-
+	specialization	VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS trainer_availability (
