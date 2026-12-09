@@ -6,7 +6,6 @@ INSERT INTO members (full_name, email, gender, phone) VALUES
 
 INSERT INTO health (member_id, weight_kg, height_cm, body_fat_pct) VALUES
 (1, 67.50, 168.00, 24.50),
-(1, 65.80, 168.00, 23.10),
 (2, 84.00, 178.00, 18.40),
 (3, 61.20, 164.00, 22.00),
 (4, 80.50, 182.00, 17.80);
