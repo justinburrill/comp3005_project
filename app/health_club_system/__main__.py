@@ -2,7 +2,9 @@
 
 import sys
 import os
+from pathlib import Path
 
+# fix python path stuff
 if not __package__:
     pkg_src = os.path.dirname(os.path.dirname(__file__))
     sys.path.insert(0, pkg_src)
@@ -56,6 +58,13 @@ def handle_admin() -> None:
     chosen = choice_menu(list(menu_choices.keys()))
     menu_choices[chosen]()
 
+
+def setup_tables() -> None:
+    sql_dir_path = Path(__file__).parent.parent / "sql"
+    ddl_path = sql_dir_path / "DDL.sql"
+    ddl_text = sa.text(ddl_path.read_text())
+    with engine.begin() as conn:
+        conn.execute(ddl_text)
 
 def main() -> int:
     # with engine.begin() as conn:
