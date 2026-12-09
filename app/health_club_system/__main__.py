@@ -11,6 +11,7 @@ import health_club_system.member_functions as member_functions
 import health_club_system.admin_functions as admin_functions
 import health_club_system.trainer_functions as trainer_functions
 
+
 def choice_menu(options: list[str]) -> str:
     for i, option in enumerate(options):
         print(f"{i+1}) {option}")
@@ -24,7 +25,6 @@ def choice_menu(options: list[str]) -> str:
     else:
         # valid index
         return options[chosen_index + 1]
-        
 
 
 def handle_member() -> None:
@@ -32,24 +32,25 @@ def handle_member() -> None:
     menu_choices = {
         "Create User": member_functions.create_user,
         "View Profile": member_functions.view_profile,
-        "View Dashboard": member_functions.view_dashboard
+        "View Dashboard": member_functions.view_dashboard,
     }
     chosen = choice_menu(list(menu_choices.keys()))
     menu_choices[chosen]()
+
 
 def handle_trainer() -> None:
     print("Trainer functions:")
-    menu_choices = {
-    }
+    menu_choices = {}
     chosen = choice_menu(list(menu_choices.keys()))
     menu_choices[chosen]()
 
+
 def handle_admin() -> None:
     print("Admin functions:")
-    menu_choices = {
-    }
+    menu_choices = {}
     chosen = choice_menu(list(menu_choices.keys()))
     menu_choices[chosen]()
+
 
 def main() -> int:
     args = sys.argv[1:]
@@ -58,13 +59,13 @@ def main() -> int:
         return 1
 
     match args[0]:
-        case 'member':
+        case "member":
             handle_member()
 
-        case 'trainer':
+        case "trainer":
             handle_trainer()
 
-        case 'admin':
+        case "admin":
             handle_admin()
 
         case _:

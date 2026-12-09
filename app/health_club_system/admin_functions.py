@@ -1,5 +1,8 @@
+def book_room():
+    # TODO:
+    pass
 
 
-def create_user():
+def manage_classes():
     # TODO:
     pass
