@@ -1,11 +1,28 @@
+from sqlalchemy.exc import DBAPIError
+import sqlalchemy as sa
+from health_club_system.menus import gather_values
+import health_club_system.db as db
+
 def view_schedule():
     # TODO:
     pass
 
 
 def set_availability():
-    # TODO:
-    pass
+    data = gather_values({
+        "Trainer_ID": int,
+        "Start_Time": str,
+        "End_Time": str,
+    })
+    try:
+        with db.engine.begin() as conn:
+            conn.execute( 
+                sa.text("""INSERT INTO trainer_availability (trainer_id, start_time, end_time) VALUES (:Trainer_ID, :Start_Time, :End_Time) """), 
+                data,
+            )
+        print("Availability added.")
+    except DBAPIError as e:
+        print(f"Could not save availbility: {e.orig}")
 
 
 def member_lookup():
