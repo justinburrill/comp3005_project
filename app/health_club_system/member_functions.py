@@ -4,6 +4,7 @@ import sqlalchemy as sa
 
 
 def create_user():
+    print("Create a new member user:")
     user_info = gather_values(
         {
             "Full_Name": str,

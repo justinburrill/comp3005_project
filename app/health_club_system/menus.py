@@ -13,7 +13,7 @@ def choice_menu(options: list[str]) -> str:
         return choice_menu(options)
     else:
         # valid index
-        return options[chosen_index + 1]
+        return options[chosen_index - 1]
 
 
 def gather_values(values: dict[str, type]) -> dict[str, Any]:

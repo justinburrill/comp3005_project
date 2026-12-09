@@ -26,7 +26,8 @@ def handle_member() -> None:
         "View Dashboard": member_functions.view_dashboard,
     }
     chosen = choice_menu(list(menu_choices.keys()))
-    menu_choices[chosen]()
+    func = menu_choices[chosen]
+    func()
 
 
 def handle_trainer() -> None:
@@ -64,7 +65,6 @@ def main() -> int:
     if len(args) == 0:
         print("Please run with argument: 'member', 'trainer', or 'admin'.")
         return 1
-
 
     match args[0]:
         case "member":
