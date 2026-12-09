@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Mapping
 from health_club_system.fmt import fmt_column_name, ensure_ending
 
 
@@ -19,18 +19,28 @@ def choice_menu(options: list[str], header: str = "") -> str:
         return options[chosen_index - 1]
 
 
-def gather_values(values: dict[str, type]) -> dict[str, Any]:
+def gather_values(values: Mapping[str, type | list[str]]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for value_name, value_type in values.items():
+        value_type_text = ""
+        if type(value_type) is list:
+            value_type_text = ", ".join(value_type)
+        elif type(value_type) is type:
+            value_type_text = value_type.__name__
         while True:
-            user_input = input(f"Enter '{fmt_column_name(value_name)}' ({value_type.__name__}): ").strip()
+            user_input = input(f"Enter '{fmt_column_name(value_name)}' ({value_type_text}): ").strip()
             try:
-                value = value_type(user_input)
+                value = user_input
+                if type(value_type) is list:
+                    if user_input not in value_type:
+                        raise ValueError(f"String '{user_input}' not in {value_type}")
+                elif type(value_type) is type:
+                    value = value_type(user_input)
                 out[value_name] = value
                 break
             except ValueError:
                 print(
-                    f"Type of entered value doesn't match, expected {value_type.__name__} but couldn't convert"
+                    f"Type of entered value doesn't match, expected {value_type_text} but couldn't convert"
                 )
                 continue
 

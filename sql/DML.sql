@@ -19,6 +19,13 @@ SET member_id = EXCLUDED.member_id,
     height_cm = EXCLUDED.height_cm,
     body_fat_pct = EXCLUDED.body_fat_pct;
 
+SELECT setval(
+    pg_get_serial_sequence('health', 'metric_id'),
+    COALESCE(MAX(metric_id), 1),
+    MAX(metric_id) IS NOT NULL
+)
+FROM health;
+
 INSERT INTO fitness_goals (goal_id, member_id, goal_type, status) VALUES
 (1, 1, 'Lose 5 kg', 'ACTIVE'),
 (2, 2, 'Reduce Body Fat to 15%', 'ACTIVE'),
@@ -28,6 +35,13 @@ ON CONFLICT (goal_id) DO UPDATE
 SET member_id = EXCLUDED.member_id,
     goal_type = EXCLUDED.goal_type,
     status = EXCLUDED.status;
+
+SELECT setval(
+    pg_get_serial_sequence('fitness_goals', 'goal_id'),
+    COALESCE(MAX(goal_id), 1),
+    MAX(goal_id) IS NOT NULL
+)
+FROM fitness_goals;
 
 INSERT INTO trainers (full_name, email, specialization) VALUES
 ('Tran Air', 'test@club.local', 'Strength'),
@@ -65,3 +79,4 @@ INSERT INTO class_registrations (class_id, member_id, status) VALUES
 (3, 4, 'ATTENDED')
 ON CONFLICT (class_id, member_id) DO UPDATE
 SET status = EXCLUDED.status;
+

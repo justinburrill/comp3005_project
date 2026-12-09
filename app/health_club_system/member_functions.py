@@ -49,14 +49,10 @@ def view_profile():
     while True:
         info = gather_values({"Member_ID": int})
         with db.engine.begin() as conn:
-            row = (
-                conn.execute(
-                    sa.text("SELECT * FROM v_member_dashboard WHERE member_id = :Member_ID"),
-                    info,
-                )
-                .mappings()
-                .first()
-            )
+            row = conn.execute(
+                sa.text("SELECT * FROM v_member_dashboard WHERE member_id = :Member_ID"),
+                info,
+            ).first()
 
         if not row:
             print("Member not found.")
@@ -74,8 +70,7 @@ def view_profile():
 
 
 def create_fitness_goal(member_id: int):
-    print("create_fitness_goal")
-    info = gather_values({"goal_type": str, "status": str})
+    info = gather_values({"goal_type": str, "status": ["ACTIVE", "COMPLETED", "CANCELLED"]})
     info.update({"member_id": member_id})
     with db.engine.begin() as conn:
         try:
@@ -89,19 +84,24 @@ def create_fitness_goal(member_id: int):
             print(f"A value did not pass the check:\n{e}")
 
 
-def get_health_metrics(member_id: int) -> sa.RowMapping | None:
-    print("get_health_metrics")
+def update_fitness_goal(member_id: int):
     with db.engine.begin() as conn:
-        row = (
-            conn.execute(sa.text("SELECT * FROM health WHERE member_id = :MID"), {"MID": member_id})
+        current_goals = (
+            conn.execute(sa.text("SELECT * FROM fitness_goals WHERE member_id = :id"), {"id": member_id})
             .mappings()
-            .first()
+            .all()
         )
-        return row
+        print(current_goals)  # TODO: make prettier
+        choice = choice_menu([str(i) for i in range(1, len(current_goals) + 1)], "Choose a goal")
+        chosen_goal_id: str = current_goals[int(choice) - 1]["goal_id"]
+        new_status = choice_menu(["ACTIVE", "COMPLETED", "CANCELLED"], "Choose new status")
+        conn.execute(
+            sa.text("UPDATE fitness_goals SET status = :status WHERE goal_id = :id"),
+            {"id": chosen_goal_id, "status": new_status},
+        )
 
 
 def update_health_metrics(member_id: int):
-    print("update_health_metrics")
     current_metrics = get_health_metrics(member_id)
     if current_metrics is None:
         print("No health metrics currently in system.")
@@ -111,12 +111,12 @@ def update_health_metrics(member_id: int):
     chosen_metric = choice_menu(list(metric_options), "Choose a metric to update:")
     info = gather_values({chosen_metric: float})
     with db.engine.begin() as conn:
-        sql_text = f"UPDATE health SET {chosen_metric} = {info[chosen_metric]} WHERE member_id = {member_id}"
-        conn.execute(sa.text(sql_text))
+        sql_text = f"UPDATE health SET :chosen_metric = :metric_value WHERE member_id = :id"
+        opts = {"chosen_metric": chosen_metric, "metric_value": info[chosen_metric], "id": member_id}
+        conn.execute(sa.text(sql_text), opts)
 
 
 def create_health_metrics(member_id: int):
-    print("create_health_metrics")
     metrics = {"weight_kg": float, "height_cm": float, "body_fat_pct": float}
     entered_metrics = gather_values(metrics)
     entered_metrics.update({"member_id": member_id})
@@ -129,6 +129,7 @@ def create_health_metrics(member_id: int):
         )
 
 
-def update_fitness_goal(member_id: int):
-    print("update_fitness_goal")
-    TODO()
+def get_health_metrics(member_id: int) -> sa.Row | None:
+    with db.engine.begin() as conn:
+        row = conn.execute(sa.text("SELECT * FROM health WHERE member_id = :MID"), {"MID": member_id}).first()
+        return row
