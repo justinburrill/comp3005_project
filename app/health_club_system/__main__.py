@@ -12,6 +12,11 @@ import health_club_system.admin_functions as admin_functions
 import health_club_system.trainer_functions as trainer_functions
 
 
+import sqlalchemy as sa
+DB_URL = "postgresql+psycopg://student:student@localhost:5432/healthapp"
+engine = sa.create_engine(DB_URL)
+
+
 def choice_menu(options: list[str]) -> str:
     for i, option in enumerate(options):
         print(f"{i+1}) {option}")
@@ -53,6 +58,10 @@ def handle_admin() -> None:
 
 
 def main() -> int:
+    # with engine.begin() as conn:
+    #     x = conn.execute(sa.text("SELECT current_database(), current_user;")).all()
+    #     print(x)
+    # return 0
     args = sys.argv[1:]
     if len(args) == 0:
         print("Please run with argument: 'member', 'trainer', or 'admin'.")
