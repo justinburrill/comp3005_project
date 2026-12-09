@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS trainer_availability (
 
 CREATE TABLE IF NOT EXISTS rooms (
 	room_id 	SERIAL PRIMARY KEY,
-	room_name	VARCHAR(160) NOT NULL,
+	room_name	VARCHAR(160) NOT NULL UNIQUE,
 	capacity	INT NOT NULL CHECK (capacity > 0),
 	room_type	VARCHAR(50) NOT NULL
 
@@ -55,14 +55,15 @@ CREATE TABLE IF NOT EXISTS classes (
 	end_time	TIMESTAMP NOT NULL,
 	capacity	INT NOT NULL CHECK (capacity > 0),
 	status		VARCHAR(20) NOT NULL DEFAULT 'SCHEDULED' CHECK (status IN ('SCHEDULED', 'CANCELLED', 'COMPLETED')),
-	CHECK		(end_time > start_time)
+	CHECK		(end_time > start_time),
+	UNIQUE		(class_name, start_time)
 );
 
 CREATE TABLE IF NOT EXISTS class_registrations ( 
 	registration_id SERIAL PRIMARY KEY,
 	class_id 	INT NOT NULL REFERENCES classes(class_id) ON DELETE CASCADE,
 	member_id 	INT NOT NULL REFERENCES members(member_id) ON DELETE CASCADE,
-	registered_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	registered_at	TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	status		VARCHAR(20) NOT NULL DEFAULT 'REGISTERED' CHECK (status IN ('REGISTERED', 'CANCELLED', 'ATTENDED')),
 	UNIQUE (class_id, member_id)
 );
