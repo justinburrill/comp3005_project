@@ -33,7 +33,8 @@ def handle_member() -> None:
 def handle_trainer() -> None:
     print("Trainer functions:")
     menu_choices = {
-        "Set Availability": trainer_functions.set_availability
+        "Set Availability": trainer_functions.set_availability,
+        "Member Lookup": trainer_functions.member_lookup
     }
     chosen = choice_menu(list(menu_choices.keys()))
     menu_choices[chosen]()

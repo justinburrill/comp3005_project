@@ -26,5 +26,17 @@ def set_availability():
 
 
 def member_lookup():
-    # TODO:
-    pass
+    query = gather_values({"Name_Contains": str})
+    pattern = f"%{query['Name_Contains'].lower()}%"
+    with db.engine.begin() as conn:
+        rows = conn.execute(
+            sa.text("""SELECT member_id, full_name, email FROM members WHERE LOWER (full_name) LIKE :pattern ORDER BY member_id"""),
+            {"pattern":pattern},
+        ).mappings().all()
+
+    if not rows:
+        print ("No matching members found.")
+        return
+
+    for r in rows:  
+        print(f"[{r['member_id']}] {r['full_name']} ({r['email']})")
