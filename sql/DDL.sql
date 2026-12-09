@@ -1,4 +1,4 @@
-CREATE TABLE members (
+CREATE TABLE IF NOT EXISTS members (
 	member_id	SERIAL PRIMARY KEY,
 	full_name	VARCHAR(160) NOT NULL,
 	email		VARCHAR(160) NOT NULL UNIQUE,
@@ -6,7 +6,7 @@ CREATE TABLE members (
 	phone		VARCHAR(30)
 );
 
-CREATE TABLE health (
+CREATE TABLE IF NOT EXISTS health (
 	metric_id	SERIAL PRIMARY KEY,
 	member_id	INT NOT NULL REFERENCES members(member_id) ON DELETE CASCADE,
 	weight_kg	NUMERIC(6,2),
@@ -14,14 +14,14 @@ CREATE TABLE health (
 	body_fat_pct NUMERIC(5,2) CHECK (body_fat_pct IS NULL OR (body_fat_pct >= 0 AND body_fat_pct <=100))
 );
 
-CREATE TABLE fitness_goals (
+CREATE TABLE IF NOT EXISTS fitness_goals (
 	goal_id		SERIAL PRIMARY KEY,
 	member_id	INT NOT NULL REFERENCES members(member_id) ON DELETE CASCADE,
 	goal_type 	VARCHAR(80) NOT NULL,
 	status		VARCHAR(20) NOT NULL DEFAULT 'ACTIVE'  CHECK (status IN ('ACTIVE', 'COMPLETED', 'CANCELLED'))
 );
 	
-CREATE TABLE trainers (
+CREATE TABLE IF NOT EXISTS trainers (
 	trainer_id	SERIAL PRIMARY KEY,
 	full_name	VARCHAR(160) NOT NULL,
 	email		VARCHAR(160) NOT NULL UNIQUE,
@@ -29,7 +29,7 @@ CREATE TABLE trainers (
 
 );
 
-CREATE TABLE trainer_availability (
+CREATE TABLE IF NOT EXISTS trainer_availability (
 	availability_id SERIAL PRIMARY KEY,
 	trainer_id 	INT NOT NULL REFERENCES trainers(trainer_id) ON DELETE CASCADE,
 	start_time	TIMESTAMP NOT NULL,
@@ -38,7 +38,7 @@ CREATE TABLE trainer_availability (
 	CHECK (end_time > start_time)
 );
 
-CREATE TABLE rooms (
+CREATE TABLE IF NOT EXISTS rooms (
 	room_id 	SERIAL PRIMARY KEY,
 	room_name	VARCHAR(160) NOT NULL,
 	capacity	INT NOT NULL CHECK (capacity > 0),
@@ -46,7 +46,7 @@ CREATE TABLE rooms (
 
 );
 
-CREATE TABLE classes (
+CREATE TABLE IF NOT EXISTS classes (
 	class_id	SERIAL PRIMARY KEY,
 	class_name	VARCHAR (160) NOT NULL,
 	trainer_id 	INT NOT NULL REFERENCES trainers(trainer_id),
@@ -58,7 +58,7 @@ CREATE TABLE classes (
 	CHECK		(end_time > start_time)
 );
 
-CREATE TABLE class_registrations ( 
+CREATE TABLE IF NOT EXISTS class_registrations ( 
 	registration_id SERIAL PRIMARY KEY,
 	class_id 	INT NOT NULL REFERENCES classes(class_id) ON DELETE CASCADE,
 	member_id 	INT NOT NULL REFERENCES members(member_id) ON DELETE CASCADE,
